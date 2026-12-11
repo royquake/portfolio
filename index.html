@@ -1,133 +1,70 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101710">
-  <meta name="description" content="Royford Muthaura — IT, networks, software experiments and ideas.">
-  <title>Royford Muthaura — IT & Ideas</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root{--bg:#0b100c;--panel:#121a14;--panel2:#172219;--ink:#edf3ed;--muted:#a0afa2;--green:#72d184;--green2:#43a75b;--line:rgba(205,230,207,.13);--mono:"DM Mono",monospace;--sans:"DM Sans",sans-serif;--display:Manrope,sans-serif}
-    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.65}a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(1160px,calc(100% - 44px));margin:auto}
-    .topbar{height:76px;position:sticky;top:0;z-index:20;background:rgba(11,16,12,.88);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.nav{height:100%;display:flex;align-items:center;justify-content:space-between}.brand{font:800 1.15rem var(--display);letter-spacing:-.05em}.brand span{color:var(--green)}.navlinks{display:flex;gap:28px;align-items:center;font-size:.9rem;color:var(--muted)}.navlinks a:hover,.navlinks a.active{color:var(--green)}.nav-cta{border:1px solid rgba(114,209,132,.45);padding:9px 15px;border-radius:7px;color:var(--green)}.menu{display:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:7px;padding:8px 11px}
-    .hero{min-height:650px;display:grid;grid-template-columns:1.25fr .75fr;gap:54px;align-items:center;padding:82px 0 90px;position:relative}.eyebrow{font: .75rem var(--mono);text-transform:uppercase;letter-spacing:.16em;color:var(--green);display:flex;gap:12px;align-items:center}.eyebrow:before{content:"";width:30px;height:1px;background:var(--green)}h1,h2,h3,p{margin-top:0}h1{font:800 clamp(3.1rem,7vw,6.5rem)/.99 var(--display);letter-spacing:-.075em;margin:24px 0}.hero h1 em{font-style:normal;color:var(--green)}.lead{font-size:1.15rem;max-width:610px;color:#b8c5ba;line-height:1.8}.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 19px;border-radius:7px;font-weight:700;font-size:.9rem;transition:.2s}.btn.primary{background:var(--green);color:#0b160d}.btn.secondary{border:1px solid var(--line);color:var(--ink)}.btn:hover{transform:translateY(-3px)}.hero-note{font: .76rem var(--mono);color:var(--muted);margin-top:34px}.portrait-frame{position:relative;max-width:370px;margin-left:auto}.portrait-frame:before{content:"";position:absolute;inset:-14px 14px 14px -14px;border:1px solid rgba(114,209,132,.5);border-radius:12px}.portrait-frame img{display:block;position:relative;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top center;border-radius:9px;filter:saturate(.8);background:var(--panel)}.portrait-tag{position:absolute;bottom:18px;left:-25px;background:var(--panel2);border:1px solid var(--line);padding:12px 15px;border-radius:7px;font: .72rem var(--mono);color:var(--green)}
-    section{padding:95px 0;border-top:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:42px}.kicker{font: .72rem var(--mono);color:var(--green);letter-spacing:.13em;text-transform:uppercase}.section-head h2{font:700 clamp(2rem,4vw,3.2rem)/1.1 var(--display);letter-spacing:-.055em;margin:10px 0 0}.section-head p{color:var(--muted);max-width:440px;margin:0}
-    .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:55px}.about-copy{font-size:1.08rem;color:#c0ccc1}.about-copy strong{color:var(--ink)}.about-copy p{margin-bottom:18px}.fact{padding:22px 0;border-bottom:1px solid var(--line)}.fact:first-child{padding-top:0}.fact small{display:block;font: .7rem var(--mono);color:var(--green);text-transform:uppercase;letter-spacing:.12em;margin-bottom:7px}.fact strong{font:600 1.05rem var(--display)}.fact span{display:block;color:var(--muted);font-size:.9rem}
-    .skills{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.skill{background:var(--panel);border:1px solid var(--line);padding:17px;border-radius:8px;color:#dce7dd}.skill small{display:block;color:var(--green);font: .68rem var(--mono);margin-bottom:8px}
-    .project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.project{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:25px;min-height:245px;display:flex;flex-direction:column;transition:.25s}.project:hover{transform:translateY(-5px);border-color:rgba(114,209,132,.55)}.project-no{font: .72rem var(--mono);color:var(--green)}.project h3{font:700 1.25rem var(--display);margin:28px 0 9px}.project p{font-size:.91rem;color:var(--muted);margin-bottom:20px}.tag{font: .68rem var(--mono);color:var(--green);border:1px solid rgba(114,209,132,.25);padding:5px 8px;border-radius:4px;align-self:flex-start;margin-top:auto}
-    .principles{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.principle{padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:8px}.principle h3{font:650 1.05rem var(--display);margin-bottom:8px}.principle p{font-size:.9rem;color:var(--muted);margin:0}
-    .contact{background:linear-gradient(130deg,#132018,#0d140f);border:1px solid rgba(114,209,132,.22);padding:clamp(28px,6vw,60px);border-radius:12px;display:grid;grid-template-columns:1fr 1fr;gap:35px}.contact h2{font:750 clamp(2.1rem,4vw,3.5rem)/1.08 var(--display);letter-spacing:-.06em;margin:12px 0}.contact p{color:var(--muted)}.contact-links{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:center}.contact-links a{padding:14px;border:1px solid var(--line);border-radius:7px;color:#dbe7dc;font-size:.9rem}.contact-links a:hover{border-color:var(--green);color:var(--green)}
-    footer{padding:28px 0;color:var(--muted);font: .72rem var(--mono);display:flex;justify-content:space-between;gap:15px}.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}.reveal.show{opacity:1;transform:none}
-    @media(max-width:800px){.hero{grid-template-columns:1fr;gap:45px;padding:65px 0}.portrait-frame{width:min(78%,340px);margin:0 auto 10px}.about-grid{grid-template-columns:1fr;gap:25px}.skills{grid-template-columns:repeat(2,1fr)}.project-grid{grid-template-columns:repeat(2,1fr)}.principles{grid-template-columns:repeat(2,1fr)}.contact{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.navlinks{display:none;position:absolute;top:75px;left:0;right:0;background:#101710;padding:22px;width:100%;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.menu{display:block}}
-    @media(max-width:520px){.wrap{width:min(100% - 32px,1160px)}h1{font-size:3.35rem}.project-grid,.principles{grid-template-columns:1fr}.skills{gap:8px}.skill{padding:13px;font-size:.88rem}.contact-links{grid-template-columns:1fr 1fr}footer{flex-direction:column}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101810">
+<meta name="description" content="A personal space by Royford Muthaura — thoughts, questions, interests, creations and the ongoing work of becoming.">
+<title>Royford — A Work in Progress</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b100c;--surface:#121a14;--surface2:#18231a;--text:#edf1e9;--muted:#a5afa2;--green:#86c98b;--line:rgba(218,233,214,.14);--serif:"Playfair Display",Georgia,serif;--sans:"DM Sans",sans-serif;--display:Manrope,sans-serif;--mono:"DM Mono",monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:86px}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.75}a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(1120px,calc(100% - 44px));margin:auto}
+header{height:76px;position:sticky;top:0;z-index:30;background:rgba(11,16,12,.86);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}nav{height:100%;display:flex;align-items:center;justify-content:space-between}.logo{font:800 1rem var(--display);letter-spacing:.16em}.logo span{color:var(--green)}.navlinks{display:flex;gap:25px;align-items:center;color:var(--muted);font-size:.83rem}.navlinks a:hover{color:var(--green)}.menu{display:none;background:transparent;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:8px 12px}
+.hero{min-height:680px;display:grid;grid-template-columns:1.12fr .88fr;gap:55px;align-items:center;padding:95px 0 100px;position:relative}.eyebrow,.index{font: .7rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--green)}h1{font:800 clamp(3.6rem,8vw,7.4rem)/.96 var(--display);letter-spacing:-.085em;margin:27px 0 25px}h1 em{font:italic 500 1em var(--serif);letter-spacing:-.06em;color:var(--green)}.hero-copy{font-size:1.08rem;color:#c0c9bd;max-width:570px}.hero-copy strong{color:var(--text);font-weight:500}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:31px}.linkbtn{padding:11px 16px;border:1px solid var(--line);border-radius:5px;font-size:.85rem}.linkbtn.primary{background:var(--green);color:#0d160e;border-color:var(--green);font-weight:600}.hero-image{position:relative;max-width:370px;justify-self:end}.hero-image:before{content:"";position:absolute;inset:-15px 15px 15px -15px;border:1px solid rgba(134,201,139,.55);border-radius:4px}.hero-image img{width:100%;display:block;aspect-ratio:4/5;object-fit:cover;object-position:center 25%;border-radius:3px;position:relative;background:var(--surface);filter:saturate(.72)}.image-note{position:absolute;bottom:17px;left:-30px;padding:10px 13px;background:var(--surface2);border:1px solid var(--line);font: .65rem var(--mono);letter-spacing:.08em;color:var(--green)}
+.scrollnote{position:absolute;bottom:25px;left:0;color:var(--muted);font: .65rem var(--mono);letter-spacing:.12em}
+section{padding:105px 0;border-top:1px solid var(--line)}.section-top{display:grid;grid-template-columns:.7fr 1.3fr;gap:45px;margin-bottom:50px}.section-top h2{font:700 clamp(2.4rem,5vw,4.2rem)/1.06 var(--display);letter-spacing:-.065em;margin:10px 0}.section-top h2 em{font:italic 500 1em var(--serif);color:var(--green)}.section-intro{color:var(--muted);max-width:570px;font-size:1rem;padding-top:12px}.prose{max-width:760px;font-size:1.12rem;color:#c5cec3}.prose p{margin:0 0 22px}.prose strong{color:var(--text);font-weight:600}.pullquote{max-width:820px;margin:48px 0 0 auto;padding:25px 0 25px 30px;border-left:1px solid var(--green);font:italic 500 clamp(1.4rem,3vw,2.25rem)/1.45 var(--serif);color:#dce6d9}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{min-height:220px;padding:23px;background:var(--surface);border:1px solid var(--line);border-radius:4px;transition:.25s}.card:hover{transform:translateY(-4px);border-color:rgba(134,201,139,.5)}.card .index{font-size:.65rem}.card h3{font:650 1.12rem var(--display);margin:24px 0 8px}.card p{font-size:.9rem;color:var(--muted);margin:0}.journey{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}.journey article{padding:28px;background:var(--bg)}.journey h3{font:600 1.08rem var(--display);margin:0 0 8px}.journey p{color:var(--muted);margin:0;font-size:.92rem}
+.creations{display:grid;grid-template-columns:1fr 1fr;gap:14px}.creation{padding:27px;background:linear-gradient(140deg,var(--surface2),var(--surface));border:1px solid var(--line);min-height:220px}.creation .status{font: .65rem var(--mono);color:var(--green);letter-spacing:.12em;text-transform:uppercase}.creation h3{font:650 1.35rem var(--display);margin:22px 0 8px}.creation p{color:var(--muted);margin:0;max-width:470px}
+.endnote{padding:clamp(30px,6vw,65px);background:var(--surface);border:1px solid var(--line);text-align:center}.endnote h2{font:700 clamp(2.3rem,5vw,4rem)/1.1 var(--display);letter-spacing:-.06em;margin:13px 0}.endnote h2 em{font:italic 500 1em var(--serif);color:var(--green)}.endnote p{max-width:590px;margin:0 auto 25px;color:var(--muted)}.socials{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;font-size:.85rem;color:var(--green)}
+footer{padding:28px 0;display:flex;justify-content:space-between;gap:15px;color:var(--muted);font: .67rem var(--mono);letter-spacing:.05em}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}
+@media(max-width:800px){.hero{grid-template-columns:1fr;gap:48px;padding:75px 0 90px}.hero-image{width:min(78%,350px);justify-self:center;margin:0 auto}.section-top{grid-template-columns:1fr;gap:8px}.cards{grid-template-columns:repeat(2,1fr)}.navlinks{display:none;position:absolute;top:75px;left:0;right:0;padding:22px;background:#101810;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.menu{display:block}}
+@media(max-width:540px){.wrap{width:calc(100% - 34px)}h1{font-size:3.75rem}.cards,.journey,.creations{grid-template-columns:1fr}.card{min-height:190px}section{padding:78px 0}.pullquote{margin-top:32px;padding-left:20px}footer{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
 </head>
 <body>
-<header class="topbar">
-  <nav class="nav wrap" aria-label="Main navigation">
-    <a class="brand" href="#home">ROYFORD<span>.</span></a>
-    <button class="menu" id="menuButton" aria-expanded="false" aria-controls="navlinks">Menu</button>
-    <div class="navlinks" id="navlinks">
-      <a href="#about">About</a><a href="#skills">Capabilities</a><a href="#work">Experiments</a><a href="#principles">Perspective</a><a class="nav-cta" href="#contact">Get in touch ↗</a>
-    </div>
-  </nav>
-</header>
+<header><nav class="wrap"><a class="logo" href="#home">ROYFORD<span>.</span></a><button class="menu" id="menu" aria-expanded="false">Explore</button><div class="navlinks" id="nav"><a href="#identity">Who I am</a><a href="#perspective">Perspective</a><a href="#curiosity">Curiosity</a><a href="#journey">Journey</a><a href="#creations">Creations</a><a href="#connect">Connect</a></div></nav></header>
 <main id="home">
-  <div class="wrap hero">
-    <div>
-      <div class="eyebrow">IT professional · curious mind</div>
-      <h1>Technology.<br><em>Thought.</em><br>Possibility.</h1>
-      <p class="lead">I'm Royford Muthaura — an IT practitioner interested in how systems work, how people think, and what becomes possible when the two meet.</p>
-      <div class="actions"><a class="btn primary" href="#work">Explore my work ↘</a><a class="btn secondary" href="#contact">Start a conversation</a></div>
-      <div class="hero-note">NETWORKS / SOFTWARE / SECURITY / IDEAS</div>
-    </div>
-    <div class="portrait-frame">
-      <img src="white%20tshirt.jpg" alt="Portrait of Royford Muthaura" onerror="this.onerror=null;this.src='profile.jpg'">
-      <div class="portrait-tag">BUILDING · LEARNING · QUESTIONING</div>
-    </div>
-  </div>
-
-  <section id="about"><div class="wrap">
-    <div class="section-head reveal"><div><div class="kicker">01 / About</div><h2>A technical mind,<br>an open horizon.</h2></div><p>Professional discipline and personal curiosity can coexist. I want my work to be useful, thoughtful and continually improving.</p></div>
-    <div class="about-grid">
-      <div class="about-copy reveal">
-        <p>Royford Muthaura is an IT professional and independent learner with interests spanning <strong>networking, cybersecurity, software development and digital systems</strong>.</p>
-        <p>His approach is grounded in curiosity: understand the problem, question assumptions, build deliberately, and learn from what does not work. Alongside technology, he is drawn to philosophy, human behaviour and the many ways people make meaning.</p>
-        <p>This site brings those interests together. Some entries are working projects; others are experiments and concepts. They are presented honestly for what they are.</p>
-      </div>
-      <div class="reveal">
-        <div class="fact"><small>Education</small><strong>Diploma in Information Technology</strong><span>Meru National Polytechnic · 2024 – Present</span></div>
-        <div class="fact"><small>Experience</small><strong>IT support, networking & freelance work</strong><span>Practical experience across technical support and independent projects.</span></div>
-        <div class="fact"><small>Languages</small><strong>English · Kiswahili</strong><span>Communication, collaboration and continuous learning.</span></div>
-      </div>
-    </div>
-  </div></section>
-
-  <section id="skills"><div class="wrap">
-    <div class="section-head reveal"><div><div class="kicker">02 / Capabilities</div><h2>Areas I work in.</h2></div><p>A broad technical foundation, with a continuing focus on practical problem-solving and deeper specialization.</p></div>
-    <div class="skills reveal">
-      <div class="skill"><small>01 / INFRASTRUCTURE</small>Networking & IT support</div>
-      <div class="skill"><small>02 / SECURITY</small>Network security fundamentals</div>
-      <div class="skill"><small>03 / DEVELOPMENT</small>HTML, CSS & JavaScript</div>
-      <div class="skill"><small>04 / BACK END</small>PHP, SQL & databases</div>
-      <div class="skill"><small>05 / PROGRAMMING</small>Python, C++ & Kotlin</div>
-      <div class="skill"><small>06 / PLATFORMS</small>Linux & Windows</div>
-      <div class="skill"><small>07 / TOOLS</small>Git & development tools</div>
-      <div class="skill"><small>08 / EXPLORING</small>Cloud & applied AI</div>
-    </div>
-  </div></section>
-
-  <section id="work"><div class="wrap">
-    <div class="section-head reveal"><div><div class="kicker">03 / Selected concepts</div><h2>Experiments & ideas.</h2></div><p>These are exploratory concepts, not claims of finished production software. The point is to investigate, prototype and learn.</p></div>
-    <div class="project-grid">
-      <article class="project reveal"><div class="project-no">CONCEPT / 001</div><h3>The Digital Mirror</h3><p>An interactive web experiment exploring how a digital interface can respond to a visitor's patterns of interaction.</p><span class="tag">INTERACTION DESIGN</span></article>
-      <article class="project reveal"><div class="project-no">CONCEPT / 002</div><h3>Consciousness Canvas</h3><p>A proposed visual playground that turns written input and abstract ideas into generative visual compositions.</p><span class="tag">CREATIVE COMPUTING</span></article>
-      <article class="project reveal"><div class="project-no">CONCEPT / 003</div><h3>Thought Patterns</h3><p>A digital self-authorship experiment about choices, reflection and the stories people construct about themselves.</p><span class="tag">DIGITAL EXPERIMENT</span></article>
-      <article class="project reveal"><div class="project-no">CONCEPT / 004</div><h3>Reality Rewrite</h3><p>An exploration of the intersection between code, perception and the ways people construct meaning.</p><span class="tag">TECH & PHILOSOPHY</span></article>
-      <article class="project reveal"><div class="project-no">CONCEPT / 005</div><h3>Interface Evolution</h3><p>A study of adaptive interfaces and the principles that can make digital experiences more responsive and accessible.</p><span class="tag">UI / UX RESEARCH</span></article>
-      <article class="project reveal"><div class="project-no">CONCEPT / 006</div><h3>Code Poetry</h3><p>An ongoing creative direction: bringing technical precision and expressive language into the same digital space.</p><span class="tag">CREATIVE DEVELOPMENT</span></article>
-    </div>
-  </div></section>
-
-  <section id="principles"><div class="wrap">
-    <div class="section-head reveal"><div><div class="kicker">04 / Perspective</div><h2>Principles I return to.</h2></div><p>Not rules for everyone. Working ideas that shape how I learn, create and relate to the world.</p></div>
-    <div class="principles">
-      <article class="principle reveal"><h3>Curiosity before certainty</h3><p>Ask better questions before rushing towards comfortable answers.</p></article>
-      <article class="principle reveal"><h3>Build, then learn</h3><p>Ideas become clearer when tested against reality and improved through practice.</p></article>
-      <article class="principle reveal"><h3>Courage over comfort</h3><p>Growth often begins where familiar explanations stop being sufficient.</p></article>
-      <article class="principle reveal"><h3>Think independently</h3><p>Listen generously, examine evidence and remain willing to revise a position.</p></article>
-      <article class="principle reveal"><h3>Make useful things</h3><p>Technical ability matters most when it solves real problems for real people.</p></article>
-      <article class="principle reveal"><h3>Keep becoming</h3><p>Identity is not a finished product. Learning requires room for change.</p></article>
-    </div>
-  </div></section>
-
-  <section id="contact"><div class="wrap">
-    <div class="contact reveal">
-      <div><div class="kicker">05 / Contact</div><h2>Good work begins with a conversation.</h2><p>Open to relevant IT opportunities, collaboration, thoughtful questions and interesting problems.</p><a class="btn primary" href="mailto:muthauraroyford1@gmail.com">Email me ↗</a></div>
-      <div class="contact-links">
-        <a href="https://www.facebook.com/royford.muthaura.3" target="_blank" rel="noopener">Facebook ↗</a>
-        <a href="https://github.com/royquake" target="_blank" rel="noopener">GitHub ↗</a>
-        <a href="https://www.instagram.com/r_o_y_f_o_r_d" target="_blank" rel="noopener">Instagram ↗</a>
-        <a href="https://www.tiktok.com/@hey_iam_royford" target="_blank" rel="noopener">TikTok ↗</a>
-        <a href="https://wa.me/254723911846" target="_blank" rel="noopener">WhatsApp ↗</a>
-        <a href="https://t.me/Royford07" target="_blank" rel="noopener">Telegram ↗</a>
-      </div>
-    </div>
-  </div></section>
+<div class="wrap hero">
+ <div class="reveal"><div class="eyebrow">A personal space · Always evolving</div><h1>Still<br><em>becoming.</em></h1><p class="hero-copy">I'm Royford. Curious by nature, drawn to questions, people, ideas and the strange complexity of being human. This is not a complete account of who I am. It is a place to encounter some of the things that make me, <strong>me</strong>.</p><div class="hero-actions"><a class="linkbtn primary" href="#identity">Step inside ↓</a><a class="linkbtn" href="#connect">Find me elsewhere ↗</a></div></div>
+ <div class="hero-image reveal"><img src="white%20tshirt.jpg" alt="Portrait of Royford" onerror="this.onerror=null;this.src='profile.jpg'"><div class="image-note">A PERSON, NOT A POSITION</div></div>
+ <div class="scrollnote">SCROLL AT YOUR OWN PACE ↓</div>
+</div>
+<section id="identity"><div class="wrap"><div class="section-top reveal"><div><div class="index">01 / Identity</div><h2>Who I am,<br><em>beyond labels.</em></h2></div><p class="section-intro">A name, a collection of experiences, a moving point of view. No single description can contain a person, but words can offer a beginning.</p></div><div class="prose reveal"><p>I am someone who wants to understand. I find myself drawn to the mechanics of things and the meaning behind them: how systems work, how people behave, why we believe what we believe, and how our experiences shape the people we become.</p><p>I value independence, curiosity and the freedom to examine an idea without having to defend it simply because it is familiar. I can be certain about a question today and discover a better question tomorrow. <strong>Changing my mind is not a defeat; sometimes it is evidence that I have been paying attention.</strong></p><p>I am not presenting a finished identity here. I am documenting a person in motion.</p></div><div class="pullquote reveal">“I would rather keep discovering who I am than become trapped by a description of who I was.”</div></div></section>
+<section id="perspective"><div class="wrap"><div class="section-top reveal"><div><div class="index">02 / Perspective</div><h2>How I see<br><em>the world.</em></h2></div><p class="section-intro">These are not commandments or universal truths. They are ideas I return to, test, question and sometimes revise.</p></div><div class="cards">
+<article class="card reveal"><div class="index">01 / OPENNESS</div><h3>Stay teachable</h3><p>Be willing to listen without surrendering the responsibility to think critically.</p></article>
+<article class="card reveal"><div class="index">02 / COURAGE</div><h3>Choose the difficult question</h3><p>Comfort can preserve assumptions. Honest questions can unsettle them and make room for growth.</p></article>
+<article class="card reveal"><div class="index">03 / HUMILITY</div><h3>Leave room to be wrong</h3><p>Knowledge has edges. Intellectual humility means recognising them and continuing to explore.</p></article>
+<article class="card reveal"><div class="index">04 / HUMANITY</div><h3>Look beyond the surface</h3><p>People are complicated. A single action, label or moment rarely tells the whole story.</p></article>
+<article class="card reveal"><div class="index">05 / INDEPENDENCE</div><h3>Think for yourself</h3><p>Borrow perspectives, examine evidence, and take responsibility for the conclusions you reach.</p></article>
+<article class="card reveal"><div class="index">06 / BECOMING</div><h3>Allow yourself to evolve</h3><p>Growth asks us to make peace with the fact that the person we are is still under construction.</p></article>
+</div></div></section>
+<section id="curiosity"><div class="wrap"><div class="section-top reveal"><div><div class="index">03 / Curiosity</div><h2>Things that<br><em>occupy my mind.</em></h2></div><p class="section-intro">Not a list of credentials. A map of the subjects, questions and disciplines I find myself returning to.</p></div><div class="cards">
+<article class="card reveal"><div class="index">01</div><h3>Philosophy & meaning</h3><p>Existence, purpose, ethics, freedom, identity and the assumptions beneath everyday life.</p></article>
+<article class="card reveal"><div class="index">02</div><h3>Human behaviour</h3><p>Relationships, motivation, perception, emotion and the stories people tell themselves.</p></article>
+<article class="card reveal"><div class="index">03</div><h3>Technology</h3><p>Not only what technology can do, but how it changes the way we live, think and connect.</p></article>
+<article class="card reveal"><div class="index">04</div><h3>Knowledge & discovery</h3><p>Learning across disciplines, questioning sources and separating what is known from what is assumed.</p></article>
+<article class="card reveal"><div class="index">05</div><h3>Creativity</h3><p>Giving form to ideas through writing, design, experimentation and making things.</p></article>
+<article class="card reveal"><div class="index">06</div><h3>People & society</h3><p>Culture, community, institutions and the many ways our lives intersect.</p></article>
+</div></div></section>
+<section id="journey"><div class="wrap"><div class="section-top reveal"><div><div class="index">04 / Journey</div><h2>Not a straight line.<br><em>A becoming.</em></h2></div><p class="section-intro">A life is not simply a sequence of milestones. It is also the private work of interpreting experience, learning, failing, recovering and choosing what comes next.</p></div><div class="journey reveal">
+<article><h3>Learning to learn</h3><p>Staying curious, building understanding gradually and accepting that competence takes practice.</p></article>
+<article><h3>Making room for uncertainty</h3><p>Recognising that not every question has an immediate answer, and that uncertainty can be a starting point.</p></article>
+<article><h3>Taking ideas seriously</h3><p>Moving beyond admiration for an idea to asking what it means, what it assumes and how it holds up.</p></article>
+<article><h3>Becoming, not performing</h3><p>Resisting the pressure to appear complete. Leaving space for contradiction, revision and growth.</p></article>
+</div></div></section>
+<section id="creations"><div class="wrap"><div class="section-top reveal"><div><div class="index">05 / Creations</div><h2>Ideas given<br><em>a shape.</em></h2></div><p class="section-intro">Things I explore and build are expressions of curiosity, not the boundaries of my identity. Some are still taking shape.</p></div><div class="creations">
+<article class="creation reveal"><div class="status">In development / Personal project</div><h3>SereneDiary</h3><p>A private digital space for recording thoughts and personal milestones. An exploration of memory, reflection and the relationship we have with our own stories.</p></article>
+<article class="creation reveal"><div class="status">Academic project / Development</div><h3>Rental Management System</h3><p>A web-based idea for connecting tenants, landlords and property information. A practical attempt to think through a real-world problem using technology.</p></article>
+</div></div></section>
+<section id="connect"><div class="wrap"><div class="endnote reveal"><div class="index">06 / Connection</div><h2>There is more to a person<br>than a <em>first impression.</em></h2><p>If something here made you think, disagree, remember or become curious, I'd be glad to hear from you. Conversation is one way we discover what we didn't know we were missing.</p><div class="socials"><a href="mailto:muthauraroyford1@gmail.com">Email ↗</a><a href="https://github.com/royquake" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.facebook.com/royford.muthaura.3" target="_blank" rel="noopener">Facebook ↗</a><a href="https://www.instagram.com/r_o_y_f_o_r_d" target="_blank" rel="noopener">Instagram ↗</a><a href="https://wa.me/254723911846" target="_blank" rel="noopener">WhatsApp ↗</a></div></div></div></section>
 </main>
-<footer class="wrap"><span>© <span id="year"></span> Royford Muthaura</span><span>Designed with curiosity. Built with intent.</span></footer>
+<footer class="wrap"><span>© <span id="year"></span> ROYFORD MUTHAURA</span><span>AN OPEN ENDED WORK IN PROGRESS.</span></footer>
 <script>
-  const menuButton=document.getElementById('menuButton');
-  const navlinks=document.getElementById('navlinks');
-  menuButton.addEventListener('click',()=>{const open=navlinks.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open));});
-  navlinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navlinks.classList.remove('open');menuButton.setAttribute('aria-expanded','false');}));
-  document.getElementById('year').textContent=new Date().getFullYear();
-  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('show');observer.unobserve(entry.target);}}),{threshold:.12});
-  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+const menu=document.getElementById('menu'),nav=document.getElementById('nav');menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');}));document.getElementById('year').textContent=new Date().getFullYear();const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target);}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 </script>
-</body>
-</html>
+</body></html>
